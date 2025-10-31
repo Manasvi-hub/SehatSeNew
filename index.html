@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>SehatSe — Healthy Homemade Meals</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			/* Refined, muted luxury palette */
+			--primary-forest: #2f4f36; /* deep forest green */
+			--primary-forest-dark: #243b2c;
+			--accent-burgundy: #5b262a; /* rich burgundy for accents */
+			--muted-charcoal: #0f1720; /* primary text */
+			--muted-warm-gray: #8b8a88; /* secondary text */
+			--bg: #f7f5f2; /* elegant off-white / cream */
+			--card: #ffffff; /* content surfaces */
+			--taupe: #cfc6bd; /* subtle neutral */
+			--metallic-gold: #b58e4a; /* sparing metallic accent */
+			--metallic-silver: #bfc8cc;
+			--shadow: 0 8px 30px rgba(15,17,20,0.06);
+			--ring: rgba(181,142,74,0.12);
+			--radius:14px;
+		}
+
+		*{box-sizing:border-box}
+		html,body{margin:0}
+		body{
+			font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			color:var(--muted-charcoal);
+			background:var(--bg);
+			line-height:1.72; /* generous leading for readability */
+			font-size:16px;
+		}
+		a{color:inherit;text-decoration:none}
+
+		/* Header */
+		header{
+			position:sticky; top:0; z-index:1000;
+			backdrop-filter:saturate(1.2) blur(6px);
+			background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+			border-bottom:1px solid rgba(2,8,23,.06);
+		}
+		.nav{
+			max-width:1200px; margin:auto; padding:12px 20px;
+			display:flex; align-items:center; justify-content:space-between; gap:16px;
+		}
+		.brand{
+			display:flex; align-items:center; gap:12px;
+		}
+		.brand img{
+			height:80px; width:auto; display:block; border-radius:12px;
+			box-shadow:0 2px 10px rgba(2,8,23,.08);
+		}
+		.brand h1{
+			font-family: 'Playfair Display', serif;
+			font-size:1.125rem; font-weight:600; letter-spacing:.4px;
+			color:var(--primary-forest);
+		}
+		nav a{
+			margin:0 10px; font-weight:600; color:#0b1220; opacity:.85;
+			padding:8px 12px; border-radius:10px; transition:.2s ease;
+		}
+		nav a:hover{background:#ecfdf5; color:var(--green)}
+
+		/* Hero */
+		.hero{
+			position:relative; overflow:hidden;
+			background:
+				radial-gradient(1200px 600px at 10% -10%, rgba(16,185,129,.12), transparent 40%),
+				radial-gradient(1200px 600px at 110% 10%, rgba(251,146,60,.12), transparent 40%),
+				linear-gradient(180deg,#ffffff,#f9fafb 60%,#f3f4f6);
+		}
+		.hero-inner{
+			max-width:1200px; margin:auto; padding:72px 20px 40px;
+			display:grid; grid-template-columns: 1.1fr 1fr; gap:32px; align-items:center;
+		}
+		.headline{
+			font-family: 'Playfair Display', serif;
+			font-weight:600; font-size: clamp(2rem, 3.2vw, 2.8rem); line-height:1.06;
+			color:var(--muted-charcoal); letter-spacing:-0.6px; margin:0 0 20px;
+		}
+		.subhead{
+			font-size:1.0625rem; color:var(--muted-warm-gray); margin:0 0 28px; max-width:56ch;
+		}
+		.cta{display:flex; gap:12px; flex-wrap:wrap}
+		.btn{
+			background: linear-gradient(180deg, var(--primary-forest), var(--primary-forest-dark));
+			color: #fff; border: none; font-weight:600;
+			padding:12px 18px; border-radius:10px; cursor:pointer; transition:all .22s ease;
+			box-shadow: 0 8px 28px rgba(15,17,20,0.06);
+		}
+		.btn:hover{ transform:translateY(-2px); box-shadow:0 14px 40px rgba(15,17,20,0.08); border-color:var(--metallic-gold) }
+		.btn.secondary{
+			background:transparent; color:var(--muted-charcoal); border:1px solid rgba(15,17,20,0.06);
+			box-shadow:none; padding:10px 14px;
+		}
+		.hero-card{
+			background:var(--card); border-radius:18px; box-shadow:var(--shadow);
+			overflow:hidden; border:1px solid rgba(15,17,20,0.04);
+			padding:0;
+		}
+		.hero-card img{display:block; width:100%; height:280px; object-fit:cover}
+		.hero-badges{display:flex; gap:10px; padding:14px 16px; flex-wrap:wrap}
+		.badge{
+			background:#ecfdf5; color:var(--green); border:1px solid #d1fae5;
+			padding:6px 10px; border-radius:999px; font-size:.85rem; font-weight:700;
+		}
+		.divider-wave{display:block; height:46px; background:
+			radial-gradient(100% 80% at 50% 180%, #fff 60%, transparent 60%)}
+
+		/* Sections */
+		.section{max-width:1200px; margin:0 auto; padding:56px 20px}
+		.section h2{
+			font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+			margin:0 0 18px; letter-spacing:-.3px;
+		}
+		.section p.lead{color:var(--muted); margin-top:-6px}
+
+		/* Dishes grid */
+		.grid{display:grid; gap:20px}
+		.grid.dishes{grid-template-columns: repeat(auto-fit,minmax(230px,1fr))}
+		.grid.offers{grid-template-columns: repeat(auto-fit,minmax(280px,1fr))}
+		.card{
+			background:var(--card); border-radius:12px; overflow:hidden;
+			box-shadow:0 6px 20px rgba(15,17,20,0.04); border:1px solid rgba(15,17,20,0.04);
+			transition:transform .24s cubic-bezier(.2,.9,.2,1), box-shadow .24s;
+		}
+		.card:hover{ transform:translateY(-6px); box-shadow:0 18px 48px rgba(15,17,20,0.06) }
+		.card img{width:100%; height:160px; object-fit:cover; display:block}
+		.card-body{padding:14px 14px 16px}
+
+		/* Interactive offer cards */
+		.offer-card{
+			position:relative; cursor:pointer;
+			transition:all .3s cubic-bezier(.2,.9,.2,1);
+		}
+		.offer-card:hover{
+			transform:translateY(-8px) scale(1.02);
+			box-shadow:0 24px 60px rgba(15,17,20,0.08);
+		}
+		.offer-ribbon{
+			position:absolute; top:12px; right:-32px;
+			background:var(--primary-forest); color:#fff;
+			padding:6px 40px; transform:rotate(45deg);
+			font-size:.85rem; font-weight:600; letter-spacing:0.3px;
+			box-shadow:0 2px 4px rgba(15,17,20,0.1);
+		}
+		.offer-apply{
+			background:transparent; border:1px solid var(--primary-forest);
+			color:var(--primary-forest); padding:8px 14px; margin-top:10px;
+			border-radius:8px; width:100%; cursor:pointer;
+			font-weight:600; transition:all .18s ease;
+		}
+		.offer-apply:hover{
+			background:var(--primary-forest); color:#fff;
+		}
+		.row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+		.title{font-weight:700}
+		.price{font-weight:800; color:var(--green)}
+		.tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+		.tag{font-size:.75rem; padding:4px 8px; border-radius:999px; background:#f1f5f9; color:#0b1220}
+
+		/* Cart */
+		/* Add-to-cart buttons */
+		.add-to-cart{
+			background:var(--primary-forest); color:#fff; border:none;
+			padding:8px 12px; border-radius:8px; font-weight:600; cursor:pointer; transition:all .18s ease;
+			box-shadow: 0 4px 12px rgba(47,79,54,0.12);
+		}
+		.add-to-cart:hover{ background:var(--primary-forest-dark); transform:translateY(-1px); box-shadow: 0 6px 16px rgba(47,79,54,0.16) }
+		.add-to-cart-float{opacity:0.95; padding:6px 10px; font-size:.95rem}
+		.add-to-cart-button{display:block}
+
+		/* improved cart controls */
+		.quantity-btn{ background:#eefaf3; border:1px solid rgba(2,8,23,.06); padding:6px 8px; border-radius:8px; cursor:pointer; font-weight:800 }
+		.quantity-btn:hover{ background:#e6fff6 }
+		.item-controls{ display:flex; align-items:center; gap:8px }
+		.remove-btn{ background:transparent; border:none; color:#ef4444; font-size:1.1rem; cursor:pointer; padding:6px }
+
+		/* checkout form inside cart */
+		.checkout-form{ padding:12px; border-top:1px solid rgba(2,8,23,.06); background:#fff; display:none }
+		.checkout-form input, .checkout-form textarea{ width:100%; padding:8px; margin:8px 0; border-radius:8px; border:1px solid #e6eef2 }
+		.checkout-form .place-btn{ background:var(--green); color:#fff; border:none; padding:10px 12px; border-radius:10px; cursor:pointer }
+		.checkout-form .cancel-btn{ background:#fff; color:var(--ink); border:1px solid rgba(2,8,23,.06); padding:8px 10px; border-radius:10px; cursor:pointer }
+
+		/* toast */
+		.toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:28px; background:rgba(16,185,129,.95); color:#fff; padding:10px 14px; border-radius:999px; box-shadow:0 8px 24px rgba(2,8,23,.14); display:none; z-index:1400 }
+
+		/* Registration Forms Styling */
+		.form-grid{
+			display:grid;
+			grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+			gap:20px;
+		}
+		.form-group{
+			margin-bottom:16px;
+		}
+		.form-group label{
+			display:block;
+			margin-bottom:8px;
+			font-weight:500;
+			color:var(--muted-charcoal);
+		}
+		.form-control{
+			width:100%;
+			padding:12px;
+			border:1px solid rgba(15,17,20,0.15);
+			border-radius:8px;
+			transition: border-color .2s ease;
+		}
+		.form-control:focus{
+			border-color:var(--primary-forest);
+			outline:none;
+		}
+		.auth-tabs{
+			display:flex;
+			gap:1px;
+			background:rgba(15,17,20,0.08);
+			padding:4px;
+			border-radius:10px;
+			margin-bottom:24px;
+		}
+		.auth-tab{
+			flex:1;
+			padding:10px;
+			border:none;
+			background:transparent;
+			border-radius:8px;
+			font-weight:600;
+			cursor:pointer;
+			transition:all .2s ease;
+		}
+		.auth-tab.active{
+			background:#fff;
+		}
+		.timeline-step{
+			display:grid;
+			grid-template-columns:auto 1fr;
+			gap:24px;
+			margin-bottom:32px;
+			position:relative;
+		}
+		.step-icon{
+			background:var(--primary-forest);
+			color:#fff;
+			width:40px;
+			height:40px;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			border-radius:50%;
+			font-weight:600;
+			position:relative;
+			z-index:1;
+		}
+		.benefit-card{
+			background:var(--card);
+			padding:24px;
+			border-radius:var(--radius);
+			box-shadow:var(--shadow);
+			transition:all .3s ease;
+		}
+		.benefit-card:hover{
+			transform:translateY(-4px);
+			box-shadow:0 20px 40px rgba(15,17,20,0.08);
+		}
+		
+		.cart-container { position: fixed; top: 0; right: -420px; width: 380px; height: 100vh; background:var(--card); box-shadow:var(--shadow); transition: right .28s ease; z-index:1200; }
+		.cart-container.active { right: 18px; }
+		.cart-header{ padding:14px; background:var(--green); color:#fff; display:flex; justify-content:space-between; align-items:center }
+		.cart-items{ padding:12px; max-height: calc(100vh - 170px); overflow:auto }
+		.cart-item{ display:flex; gap:8px; align-items:center; padding:8px; border-radius:10px }
+		.cart-item img{ width:64px; height:64px; object-fit:cover; border-radius:8px }
+		.cart-total{ padding:12px; border-top:1px solid rgba(2,8,23,.06); background:linear-gradient(180deg,#fff,#fafafa) }
+		.cart-button{ position:fixed; right:18px; bottom:18px; background:var(--primary-forest); color:#fff; border:none; padding:10px 14px; border-radius:999px; box-shadow:0 12px 36px rgba(15,17,20,0.08); cursor:pointer; z-index:1300; display:flex; gap:8px; align-items:center }
+		.cart-count{ background:#fff; color:var(--primary-forest); padding:4px 8px; border-radius:999px; font-weight:700 }
+
+		@media (max-width:900px){ .hero-inner{grid-template-columns:1fr} .cart-container{ width:100%; right:-100%; } .cart-container.active{ right:0 } }
+	</style>
+</head>
+<body>
+
+	<!-- Header -->
+	<header>
+		<div class="nav">
+			<div class="brand">
+				<img src="https://i.ibb.co/VpWmXnzW/logo.jpg" alt="SehatSe Logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x80.png?text=SehatSe';">
+				<h1>SehatSe</h1>
+			</div>
+			<nav>
+				<a href="#meals">Meals</a>
+				<a href="#offers">Offers</a>
+				<a href="#daily">Daily Menu</a>
+				<a href="#research">Research</a>
+				<a href="#cooks">For Home Cooks</a>
+				<a href="#contact">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Hero -->
+	<section class="hero">
+		<div class="hero-inner">
+			<div>
+				<h2 class="headline">Healthy Homemade Meals, Delivered Fresh</h2>
+				<p class="subhead">Affordable meals from local home chefs — supporting women entrepreneurs while serving clean, home-style food.</p>
+				<div class="cta">
+					<button class="btn" onclick="document.getElementById('meals').scrollIntoView({behavior:'smooth'})">Order Now</button>
+					<button class="btn secondary" onclick="document.getElementById('cooks').scrollIntoView({behavior:'smooth'})">Become a Cook</button>
+				</div>
+				<div class="hero-badges" style="margin-top:16px">
+					<span class="badge">Low-oil • Home-style</span>
+					<span class="badge">From ₹80</span>
+					<span class="badge">Trusted Kitchens</span>
+				</div>
+			</div>
+			<div class="hero-card">
+				<img src="https://media.istockphoto.com/id/1158577428/photo/indian-hindu-veg-thali-food-platter-selective-focus.webp?a=1&b=1&s=612x612&w=0&k=20&c=8OM3PL6WIfP7MYS1dZsgMxJUBpFrF9KbydTxdhj39wk=" alt ="Healthy Homemade Meal">
+				<div class="hero-badges">
+					<span class="badge">Fast Delivery</span>
+					<span class="badge">Veg & Non-Veg</span>
+					<span class="badge">Weekly / Monthly Plans</span>
+				</div>
+			</div>
+		</div>
+		<div class="divider-wave"></div>
+	</section>
+
+	<!-- Featured Meals -->
+	<section id="meals" class="section">
+		<h2>Featured Dishes</h2>
+		<p class="lead">Handpicked plates from our verified home cooks — fresh, wholesome, and wallet-friendly.</p>
+		<div class="grid dishes" style="margin-top:18px">
+			<div class="card">
+				<img src="https://media.istockphoto.com/id/1158623408/photo/indian-hindu-veg-thali-food-platter-selective-focus.webp?a=1&b=1&s=612x612&w=0&k=20&c=WOCrpfQJRlyY9W84K4iAaIfJVCWbIs_UroFYKK9y1Qg=" alt="Veg Thali">
+				<div class="card-body">
+					<div class="row"><span class="title">Veg Thali</span><span class="price">₹120</span></div>
+					<div class="tags"><span class="tag">Low-oil</span><span class="tag">High-protein dal</span></div>
+					<button type="button" class="add-to-cart add-to-cart-button" aria-label="Add Veg Thali">Add to cart</button>
+				</div>
+			</div>
+			<div class="card">
+				<img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y2hpY2tlbiUyMGN1cnJ5fGVufDB8fDB8fHww" alt="Chicken Curry">
+				<div class="card-body">
+					<div class="row"><span class="title">Chicken Curry</span><span class="price">₹180</span></div>
+					<div class="tags"><span class="tag">Homestyle</span><span class="tag">Spice-balanced</span></div>
+					<button type="button" class="add-to-cart add-to-cart-button" aria-label="Add Chicken Curry">Add to cart</button>
+				</div>
+			</div>
+			<div class="card">
+				<img src="https://media.istockphoto.com/id/495188382/photo/indian-pulav-vegetable-rice-veg-biryani-basmati-rice.jpg?s=2048x2048&w=is&k=20&c=naruIWluziGukzcFBpiQhO37axy488YdJzvSsC-ndSc=" alt ="Veg Biryani">
+				<div class="card-body">
+					<div class="row"><span class="title">Veg Biryani</span><span class="price">₹150</span></div>
+					<div class="tags"><span class="tag">Aromatic</span><span class="tag">Fresh veggies</span></div>
+					<button type="button" class="add-to-cart add-to-cart-button" aria-label="Add Veg Biryani">Add to cart</button>
+				</div>
+			</div>
+			<div class="card">
+				<img src="https://media.istockphoto.com/id/1294024658/photo/indian-street-food-poha.webp?a=1&b=1&s=612x612&w=0&k=20&c=FWDFPYbNlyiatr_wUFuaj_TP3TyfpVGAcR8738pSpg8=" alt ="Poha">
+				<div class="card-body">
+					<div class="row"><span class="title">Breakfast Box</span><span class="price">₹90</span></div>
+					<div class="tags"><span class="tag">Poha </span><span class="tag">Light & filling</span></div>
+					<button type="button" class="add-to-cart add-to-cart-button" aria-label="Add Breakfast Box">Add to cart</button>
+				</div>
+			</div>
+			<div class="card">
+				<img src="https://media.istockphoto.com/id/469049397/photo/fish-curry-with-rice.jpg?s=612x612&w=0&k=20&c=gaZXDB4TDVByP2Zms-TN-1gP54IEGgM0ZKFp59cE59k=" alt="Fish Curry">
+				<div class="card-body">
+					<div class="row"><span class="title">Fish Curry Meal</span><span class="price">₹220</span></div>
+					<div class="tags"><span class="tag">Coastal style</span><span class="tag">Protein-rich</span></div>
+					<button type="button" class="add-to-cart add-to-cart-button" aria-label="Add Fish Curry Meal">Add to cart</button>
+				</div>
+			</div>
+			<div class="card">
+				<img src="https://media.istockphoto.com/id/1336517353/photo/a-high-protein-indian-flat-bread-with-whole-wheat-and-lentils-popularly-known-as-moong-dal.jpg?s=612x612&w=0&k=20&c=nsj35lP8uXkLHXbBwRFedHn1ybOUUPNE3NdV0rq6OSg=" alt="Paratha Meal">
+				<div class="card-body">
+					<div class="row"><span class="title">Paratha Meal</span><span class="price">₹110</span></div>
+					<div class="tags"><span class="tag">Ghar-ka-swaad</span><span class="tag">Optional butter</span></div>
+					<button type="button" class="add-to-cart add-to-cart-button" aria-label="Add Paratha Meal">Add to cart</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Offers -->
+	<section id="offers" class="section">
+		<h2>Today’s Offers</h2>
+		<p class="lead">Limited-time savings to make healthy eating even easier.</p>
+		<div class="grid offers" style="margin-top:18px">
+			<div class="card offer-card" data-offer-type="free-delivery" data-min-amount="199">
+				<div class="offer-ribbon">FREE DELIVERY</div>
+				<img src="https://images.unsplash.com/photo-1610415946035-bad6fc9f5b8e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGhlYWx0aHklMjBtZWFsc3xlbnwwfHwwfHx8MA%3D%3D" alt = "Free Delivery">
+				<div class="card-body">
+					<div class="row"><span class="title">Free Delivery on Orders ₹199+</span><span class="price">Today Only</span></div>
+					<div class="tags"><span class="tag">Auto-applied</span><span class="tag">All meals</span></div>
+					<button class="offer-apply" type="button">Apply Free Delivery</button>
+				</div>
+			</div>
+			<div class="card offer-card" data-offer-type="discount" data-code="VEG15" data-discount="15">
+				<div class="offer-ribbon">SAVE 15%</div>
+				<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1400&auto=format&fit=crop" alt="Discount">
+				<div class="card-body">
+					<div class="row"><span class="title">15% Off — Weekly Veg Plan</span><span class="price">Code: VEG15</span></div>
+					<div class="tags"><span class="tag">New users</span><span class="tag">Veg only</span></div>
+					<button class="offer-apply" type="button">Apply 15% Off</button>
+				</div>
+			</div>
+			<div class="card offer-card" data-offer-type="combo" data-discount="50">
+				<div class="offer-ribbon">₹50 OFF</div>
+				<img src="https://media.istockphoto.com/id/1432793287/photo/indian-vegetarian-thali-or-platter-includes-aloo-ki-sabji-dal-rice-puri-bhaji-shrikhand-or.webp?a=1&b=1&s=612x612&w=0&k=20&c=relXo674MosUu0kOO-xVWRlodRXVoOsXEdruPZ_jLVE=" alt ="Combo Offer">
+				<div class="card-body">
+					<div class="row"><span class="title">Combo: Thali + Dessert</span><span class="price">Save ₹50</span></div>
+					<div class="tags"><span class="tag">Lunch / Dinner</span><span class="tag">Popular</span></div>
+					<button class="offer-apply" type="button">Get ₹50 Off</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Daily Menu with Tabs + Simple Editor -->
+	<section id="daily" class="section">
+		<h2>Daily Menu</h2>
+		<p class="lead">Menus change every day — curated by our home cooks. Pick a day to see what’s cooking.</p>
+
+		<div class="tabs" id="dayTabs"></div>
+		<div id="dayContent" class="grid dishes"></div>
+		<div id="emptyState" class="empty" style="display:none">No dishes added for this day yet.</div>
+
+		<details style="margin-top:20px">
+			<summary style="cursor:pointer; font-weight:800; color:var(--green)">Home-Cook Menu Editor (local to your browser)</summary>
+			<div class="editor">
+				<input id="dishName" placeholder="Dish name e.g., Palak Paneer" />
+				<input id="dishPrice" placeholder="Price e.g., 140" />
+				<input id="dishImg" placeholder="Image URL (https://...)" />
+				<button onclick="addDish()">Add Dish</button>
+				<small>Choose a day tab above, then add a dish. Data saves in your browser (localStorage) so home cooks can update daily menus easily.</small>
+			</div>
+		</details>
+	</section>
+
+	<!-- Research Section -->
+	<section id="research" class="section">
+		<h2>Why SehatSe Works</h2>
+		<p class="lead">We spoke to customers and home cooks. Here’s what they told us.</p>
+
+		<div class="stats" style="margin-top:18px">
+			<div class="stat">
+				<h3>People want Home-style</h3>
+				<p>Most respondents prefer simple, clean, ghar-ka-khana — exactly what our cooks make.</p>
+			</div>
+			<div class="stat">
+				<h3>Quality & Hygiene First</h3>
+				<p>Taste and hygiene were the top decision drivers — we verify kitchens and cooking practices.</p>
+			</div>
+			<div class="stat">
+				<h3>Right Price Band: ₹60–120</h3>
+				<p>₹80–100 was the most quoted “fair price” for a full meal — our menus match this sweet spot.</p>
+			</div>
+			<div class="stat">
+				<h3>Subscription Interest</h3>
+				<p>Strong interest in daily/weekly plans — SehatSe offers flexible subscriptions that fit routines.</p>
+			</div>
+			<div class="stat">
+				<h3>Home Cooks are Ready</h3>
+				<p>Most home cooks can prepare veg thalis/breakfast daily and want help with delivery & marketing.</p>
+			</div>
+			<div class="stat">
+				<h3>Earning Potential</h3>
+				<p>Many cooks can produce 5–20 meals/day and expect ₹10k–₹20k+ per month — SehatSe enables it.</p>
+			</div>
+		</div>
+
+		<div style="margin-top:18px; background:#fff; border:1px solid rgba(2,8,23,.06); border-radius:16px; box-shadow:var(--shadow); padding:18px">
+			<strong>Methodology</strong>
+			<p class="muted" style="margin:8px 0 0">
+				Insights summarized from your shared survey responses of general public & home cooks (preferences, price bands, subscription interest, capacity, support needs).
+			</p>
+		</div>
+	</section>
+
+	<!-- For Home Cooks: Walkthrough + Registration -->
+	<section id="cooks" class="section">
+		<h2>For Home Cooks</h2>
+		<p class="lead">Turn your kitchen into an income source. We help with delivery, packaging, and promotion.</p>
+
+		<div class="steps" style="margin-top:18px">
+			<div class="step-card">
+				<div class="step-num">1</div>
+				<strong>Create your Cook Profile</strong>
+				<p class="muted">Share your specialties, location, and availability (lunch/dinner).</p>
+			</div>
+			<div class="step-card">
+				<div class="step-num">2</div>
+				<strong>Kitchen Verification</strong>
+				<p class="muted">Basic hygiene checklist & quick orientation. We keep it simple and supportive.</p>
+			</div>
+			<div class="step-card">
+				<div class="step-num">3</div>
+				<strong>Set Menu & Capacity</strong>
+				<p class="muted">Use our Daily Menu editor to plan each day. You control pricing & portions.</p>
+			</div>
+			<div class="step-card">
+				<div class="step-num">4</div>
+				<strong>We Handle Delivery & Marketing</strong>
+				<p class="muted">We help you get customers and deliver on time. You focus on cooking.</p>
+			</div>
+			<div class="step-card">
+				<div class="step-num">5</div>
+				<strong>Start Earning</strong>
+				<p class="muted">Transparent payouts, weekly tracking of orders and earnings.</p>
+			</div>
+		</div>
+
+		<div class="form" style="margin-top:22px">
+			<input type="text" placeholder="Full Name" id="cookName">
+			<input type="email" placeholder="Email" id="cookEmail">
+			<input type="text" placeholder="Kitchen Location (Area/City)" id="cookLocation">
+			<select id="cookAvailability">
+				<option value="">Availability</option>
+				<option>Lunch</option>
+				<option>Dinner</option>
+				<option>Both</option>
+				<option>Flexible</option>
+			</select>
+			<textarea rows="3" placeholder="Dishes you can prepare daily (e.g., Veg thali, Poha, Paratha, Snacks)" id="cookDishes"></textarea>
+			<button class="btn" onclick="submitCook()">Sign Up as Home Cook</button>
+			<small class="muted">We’ll contact you with the next steps for verification and onboarding.</small>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer id="contact">
+		<div class="foot">
+			<div class="row" style="justify-content:space-between; align-items:center">
+				<div>
+					<strong>SehatSe</strong><br>
+					<small>Healthy Homemade Meals • Empowering Home Cooks</small>
+				</div>
+				<div>
+					<small>Email:</small> support@sehatse.com &nbsp;|&nbsp; <small>Phone:</small> +91-9876543210
+				</div>
+			</div>
+			<small>© 2025 SehatSe. All rights reserved.</small>
+		</div>
+	</footer>
+
+	<!-- Floating Cart Button -->
+	<button id="cartBtn" class="cart-button" type="button" aria-label="Open cart">
+		<span>Cart</span>
+		<span id="cartCount" class="cart-count">0</span>
+	</button>
+
+	<!-- Cart Drawer -->
+	<div id="cartDrawer" class="cart-container" role="dialog" aria-hidden="true">
+		<div class="cart-header">
+			<h2>Your Cart</h2>
+			<div style="display:flex; gap:8px; align-items:center">
+			  <button id="clearCart" class="btn secondary" style="padding:6px 10px; border-radius:8px; font-weight:700">Clear</button>
+			  <button class="close-cart" id="closeCart">×</button>
+			</div>
+		</div>
+		<div id="cartItems" class="cart-items"></div>
+		<div id="checkoutForm" class="checkout-form" aria-hidden="true">
+			<h3>Checkout</h3>
+			<input id="custName" placeholder="Full name" />
+			<input id="custPhone" placeholder="Phone number" />
+			<textarea id="custAddress" placeholder="Delivery address" rows="3"></textarea>
+			<div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px">
+				<button id="cancelCheckout" class="cancel-btn" type="button">Cancel</button>
+				<button id="placeOrder" class="place-btn" type="button">Place Order</button>
+			</div>
+		</div>
+		<div class="cart-total">
+			<h3>Total: ₹<span id="cartTotal">0</span></h3>
+			<div style="margin-top:10px; display:flex; gap:8px; justify-content:space-between; align-items:center">
+				<button id="checkoutBtn" class="btn">Checkout</button>
+				<button id="clearCartFooter" class="btn secondary">Clear</button>
+			</div>
+		</div>
+	</div>
+	<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+	<script>
+		/* -------- Daily Menu + Editor (localStorage) -------- */
+		const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+		const dayTabs = document.getElementById('dayTabs');
+		const dayContent = document.getElementById('dayContent');
+		const emptyState = document.getElementById('emptyState');
+		let activeDay = new Date().getDay(); if(activeDay===0) activeDay=6; else activeDay=activeDay-1;
+
+		function loadMenus(){ const raw = localStorage.getItem('sehatse_menus'); return raw ? JSON.parse(raw) : {}; }
+		function saveMenus(m){ localStorage.setItem('sehatse_menus', JSON.stringify(m)); }
+
+		function renderTabs(){ dayTabs.innerHTML = ''; DAYS.forEach((d,i)=>{ const b = document.createElement('button'); b.className='tab'+(i===activeDay?' active':''); b.textContent=d; b.onclick=()=>{ activeDay=i; renderTabs(); renderDay(); }; dayTabs.appendChild(b); }); }
+
+		function renderDay(){
+			const data = loadMenus(); const items = data[DAYS[activeDay]] || [];
+			dayContent.innerHTML = '';
+			if(!items.length){ dayContent.style.display='none'; emptyState.style.display='block'; return; }
+			dayContent.style.display='grid'; emptyState.style.display='none';
+			items.forEach(item=>{
+				const el = document.createElement('div'); el.className='card';
+				el.style.position='relative';
+				el.innerHTML = `
+					<button type="button" class="add-to-cart" aria-label="Add ${item.name}" style="position:absolute; top:12px; right:12px; z-index:10;">Add</button>
+					<img src="${item.img || 'https://via.placeholder.com/800x500?text=Dish'}" alt="${item.name}">
+					<div class="card-body">
+						<div class="row"><span class="title">${item.name}</span><span class="price">₹${item.price}</span></div>
+						<div class="tags"><span class="tag">Daily Special</span></div>
+					</div>`;
+				// attach handler
+				el.querySelector('.add-to-cart').addEventListener('click', ()=>{ addToCartFromData({name:item.name, price: Number(item.price||0), img: item.img||''}); });
+				dayContent.appendChild(el);
+			});
+		}
+
+		window.addDish = function(){
+			const name = document.getElementById('dishName').value.trim();
+			const price = document.getElementById('dishPrice').value.trim();
+			const img = document.getElementById('dishImg').value.trim();
+			if(!name || !price){ alert('Please enter dish name and price'); return; }
+			const data = loadMenus(); const key = DAYS[activeDay]; data[key] = data[key] || []; data[key].push({name, price, img}); saveMenus(data);
+			document.getElementById('dishName').value=''; document.getElementById('dishPrice').value=''; document.getElementById('dishImg').value=''; renderDay();
+		}
+
+		/* -------- Cart (localStorage-backed) -------- */
+		const CART_KEY = 'sehatse_cart_v1';
+		// correct element IDs
+		const cartButton = document.getElementById('cartBtn');
+		const cartContainer = document.getElementById('cartDrawer');
+		const closeCart = document.getElementById('closeCart');
+		const cartItemsEl = document.getElementById('cartItems');
+		const cartCountEl = document.getElementById('cartCount');
+		const cartTotalEl = document.getElementById('cartTotal');
+
+		function loadCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+		function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+		let cart = loadCart();
+
+		function addToCartFromData(item){ // item: {name,price,img,qty}
+			const key = `${item.name}||${item.price}`;
+			const idx = cart.findIndex(c=>c.key===key);
+			if(idx>-1) cart[idx].qty = (cart[idx].qty||1) + (item.qty||1);
+			else cart.push({ key, name: item.name, price: Number(item.price)||0, img: item.img||'', qty: item.qty||1 });
+			saveCart(cart); renderCart();
+			// feedback
+			try{ cartButton.animate([{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:220}); }catch(e){}
+		}
+
+		// Attach add buttons to featured static cards
+		function attachFeaturedAddButtons(){
+			const featured = document.querySelectorAll('#meals .card');
+			featured.forEach(card=>{
+				card.style.position = card.style.position || 'relative';
+
+				// handler to add this card's item
+				function handleAdd(){
+					const title = (card.querySelector('.title')||{}).textContent || card.querySelector('img')?.alt || 'Dish';
+					const priceText = (card.querySelector('.price')||{}).textContent || '₹0';
+					const price = Number(String(priceText).replace(/[₹,\s]/g,'')) || 0;
+					const img = card.querySelector('img') ? card.querySelector('img').src : '';
+					addToCartFromData({name: title, price, img});
+				}
+
+				// ensure floating button exists and has handler
+				let floatBtn = card.querySelector('.add-to-cart-float');
+				if(!floatBtn){
+					floatBtn = document.createElement('button');
+					floatBtn.type = 'button';
+					floatBtn.className = 'add-to-cart add-to-cart-float';
+					floatBtn.textContent = 'Add';
+					floatBtn.style.position='absolute'; floatBtn.style.top='12px'; floatBtn.style.right='12px'; floatBtn.style.zIndex='10';
+					card.appendChild(floatBtn);
+				}
+				if(!floatBtn.dataset.attached){ floatBtn.addEventListener('click', handleAdd); floatBtn.dataset.attached='1'; }
+
+				// ensure body button exists and has handler
+				const body = card.querySelector('.card-body');
+				if(body){
+					let addBtn = body.querySelector('.add-to-cart-button');
+					if(!addBtn){
+						addBtn = document.createElement('button');
+						addBtn.type='button'; addBtn.className='add-to-cart add-to-cart-button'; addBtn.textContent='Add to cart';
+						addBtn.style.width='100%'; addBtn.style.marginTop='12px'; addBtn.style.padding='10px'; addBtn.style.borderRadius='12px'; addBtn.style.border='none'; addBtn.style.cursor='pointer'; addBtn.style.background='var(--green)'; addBtn.style.color='#fff';
+						body.appendChild(addBtn);
+					}
+					if(!addBtn.dataset.attached){ addBtn.addEventListener('click', handleAdd); addBtn.dataset.attached='1'; }
+				}
+			});
+		}
+
+		function renderCart(){
+			cart = loadCart(); cartItemsEl.innerHTML='';
+			if(cart.length===0){
+				cartItemsEl.innerHTML = '<div class="muted" style="padding:16px">Your cart is empty</div>';
+				// hide checkout form when empty
+				document.getElementById('checkoutForm').style.display = 'none';
+			}
+			cart.forEach((it, idx)=>{
+				const row = document.createElement('div'); row.className='cart-item';
+				row.innerHTML = `
+					<img src="${it.img || 'https://via.placeholder.com/150?text=Dish'}" alt="${it.name}">
+					<div class="item-details" style="flex:1">
+						<div style="display:flex; justify-content:space-between; gap:8px"><strong>${it.name}</strong><span>₹${it.price}</span></div>
+						<div style="margin-top:6px; color:var(--muted); font-size:.95rem">Qty: <strong>${it.qty}</strong></div>
+					</div>
+					<div class="item-controls">
+						<button class="quantity-btn" data-action="dec" data-index="${idx}" aria-label="Decrease quantity">-</button>
+						<div style="min-width:28px; text-align:center">${it.qty}</div>
+						<button class="quantity-btn" data-action="inc" data-index="${idx}" aria-label="Increase quantity">+</button>
+						<button class="remove-btn" data-action="remove" data-index="${idx}" aria-label="Remove item">✕</button>
+					</div>`;
+				cartItemsEl.appendChild(row);
+			});
+			const totalItems = cart.reduce((s,i)=>s + (i.qty||0), 0);
+			const total = cart.reduce((s,i)=>s + (Number(i.price)||0) * (i.qty||0), 0);
+			cartCountEl.textContent = totalItems || 0; cartTotalEl.textContent = total;
+			// show checkout button only when there are items
+			document.getElementById('checkoutBtn').style.display = cart.length ? 'inline-block' : 'none';
+			document.getElementById('clearCartFooter').style.display = cart.length ? 'inline-block' : 'none';
+		}
+
+		// quantity controls + remove via event delegation
+		cartItemsEl.addEventListener('click', (e)=>{
+			const action = e.target.getAttribute('data-action'); const index = Number(e.target.getAttribute('data-index'));
+			if(!action) return;
+			if(action==='inc'){
+				cart[index].qty = (cart[index].qty||1)+1;
+			}else if(action==='dec'){
+				cart[index].qty = (cart[index].qty||1)-1;
+				if(cart[index].qty<=0) cart.splice(index,1);
+			}else if(action==='remove'){
+				cart.splice(index,1);
+			}
+			saveCart(cart); renderCart();
+		});
+
+		// open cart drawer
+		cartButton.addEventListener('click', ()=>{ cartContainer.classList.add('active'); cartContainer.setAttribute('aria-hidden','false'); renderCart(); });
+		closeCart.addEventListener('click', ()=>{ cartContainer.classList.remove('active'); cartContainer.setAttribute('aria-hidden','true'); });
+		// Clear cart button
+		const clearCartBtn = document.getElementById('clearCart');
+		if(clearCartBtn){
+			clearCartBtn.addEventListener('click', ()=>{
+				if(!cart.length) return;
+				if(!confirm('Clear all items from cart?')) return;
+				cart = [];
+				localStorage.removeItem(CART_KEY);
+				renderCart();
+			});
+		}
+		// footer clear button (duplicate) — keep in sync
+		const clearCartFooter = document.getElementById('clearCartFooter');
+		if(clearCartFooter){
+			clearCartFooter.addEventListener('click', ()=>{
+				if(!cart.length) return;
+				if(!confirm('Clear all items from cart?')) return;
+				cart = [];
+				localStorage.removeItem(CART_KEY);
+				renderCart();
+			});
+		}
+
+		// Checkout flow
+		const checkoutBtn = document.getElementById('checkoutBtn');
+		const checkoutForm = document.getElementById('checkoutForm');
+		const cancelCheckout = document.getElementById('cancelCheckout');
+		const placeOrderBtn = document.getElementById('placeOrder');
+		const toast = document.getElementById('toast');
+
+		function showToast(msg, ms=2500){ toast.textContent = msg; toast.style.display='block'; setTimeout(()=>{ toast.style.display='none'; }, ms); }
+
+		// Offer handling
+		function applyOffer(type, amount, code) {
+			const total = cart.reduce((s,i)=>s + (Number(i.price)||0) * (i.qty||0), 0);
+			
+			if(type === 'free-delivery' && total >= amount) {
+				showToast('Free delivery applied! 🚚');
+			} else if(type === 'discount' && code) {
+				showToast(`${amount}% discount applied with code ${code} 🎉`);
+			} else if(type === 'combo') {
+				showToast(`₹${amount} combo discount applied! 🎁`);
+			}
+			cartContainer.classList.add('active');
+			cartContainer.setAttribute('aria-hidden', 'false');
+			renderCart();
+		}
+
+		// Attach offer handlers
+		document.querySelectorAll('.offer-apply').forEach(btn => {
+			btn.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const card = btn.closest('.offer-card');
+				const type = card.dataset.offerType;
+				const amount = Number(card.dataset.minAmount || card.dataset.discount) || 0;
+				const code = card.dataset.code;
+				applyOffer(type, amount, code);
+			});
+		});
+
+		if(checkoutBtn){ checkoutBtn.addEventListener('click', ()=>{
+			if(!cart.length){ alert('Your cart is empty'); return; }
+			checkoutForm.style.display='block'; checkoutForm.setAttribute('aria-hidden','false');
+			// focus name
+			document.getElementById('custName').focus();
+		}); }
+		if(cancelCheckout){ cancelCheckout.addEventListener('click', ()=>{ checkoutForm.style.display='none'; checkoutForm.setAttribute('aria-hidden','true'); }); }
+		if(placeOrderBtn){ placeOrderBtn.addEventListener('click', ()=>{
+			const name = document.getElementById('custName').value.trim();
+			const phone = document.getElementById('custPhone').value.trim();
+			const addr = document.getElementById('custAddress').value.trim();
+			if(!name || !phone || !addr){ alert('Please enter name, phone and address'); return; }
+			// basic phone validation
+			if(!/^[0-9+\-\s]{7,15}$/.test(phone)){ alert('Please enter a valid phone number'); return; }
+			// simulate order placement
+			showToast('Placing order...');
+			setTimeout(()=>{
+				showToast('Order placed — thank you!', 3000);
+				// clear cart
+				cart = [];
+				localStorage.removeItem(CART_KEY);
+				renderCart();
+				// hide checkout and close drawer after a short delay
+				checkoutForm.style.display='none'; checkoutForm.setAttribute('aria-hidden','true');
+				setTimeout(()=>{ cartContainer.classList.remove('active'); cartContainer.setAttribute('aria-hidden','true'); }, 800);
+			}, 900);
+		}); }
+
+		// init
+		renderTabs(); renderDay(); attachFeaturedAddButtons(); renderCart();
+	</script>
+</body>
+</html>
